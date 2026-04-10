@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Page</title>
+</head>
+<body>
+
+  <h2>Login</h2>
+
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username">
+    <br><br>
+
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="msg" style="color:red;"></p>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+   
+      if (username === "" || password === "") {
+        msg.textContent = "Please fill details";
+      } else {
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "dashboard.html";
+      }
+    });
+  </script>
+
+</body>
+</html>
